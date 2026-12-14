@@ -1,0 +1,34 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Academic Course Dataset (kept locally, excluded from public redistribution)
+Projet3.csv
+data/Projet3.csv
+
+# Python Virtual Environments & Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Runtime ETL Rejection Logs & Archives
+rejected/
+*.zip
+
+# IDE & OS Artifacts
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
