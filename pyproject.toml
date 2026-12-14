@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logistics-bi-data-warehouse-olap"
+version = "1.0.0"
+description = "End-to-end Logistics Business Intelligence platform with PostgreSQL Star Schema, pygrametl ETL, Plotly dashboard, Atoti OLAP cube, Streamlit UI, and chronological ML forecasting."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [
+    { name = "Nedhir Souissi" },
+    { name = "Dhia Khemiri" },
+]
+dependencies = [
+    "atoti==6.2.4",
+    "numpy>=2.0,<3",
+    "openpyxl>=3.1,<4",
+    "pandas>=2.2,<4",
+    "plotly>=6.0,<8",
+    "psycopg2-binary>=2.9,<3",
+    "pygrametl==2.9",
+    "python-dotenv>=1.0,<2",
+    "scikit-learn>=1.5,<2",
+    "streamlit>=1.40,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "integration: requires a live PostgreSQL instance (and Atoti JVM for OLAP tests)",
+    "projet3: verifies exact metrics against the local academic Projet3.csv dataset",
+]
